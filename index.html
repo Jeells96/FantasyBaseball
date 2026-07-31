@@ -7784,9 +7784,12 @@ function v92SetOpen(id, open){ _sectionOpenState[id] = open; }
 function v92GetOpen(id){ return !!_sectionOpenState[id]; }
 // dynLog: pipes to browser console AND the in-app activity log so [DYN] trace
 // messages appear in Settings → View Activity Log.
-function dynLog(msg){
-  dynLog(''+msg);
-  try{ if(typeof logAction==='function') logAction('debug','[DYN] '+msg); }catch(e){}
+function dynLog(msg, extra){
+  // NOTE: must call console.log here, never dynLog — self-calling makes the
+  // very first log blow the stack and abort the rest of this script block.
+  if(arguments.length > 1) console.log('[DYN] '+msg, extra);
+  else console.log('[DYN] '+msg);
+  try{ if(typeof logAction==='function') logAction('debug','[DYN] '+msg+(arguments.length>1?(' '+extra):'')); }catch(e){}
 }
 window.dynLog = dynLog;
 
@@ -8223,6 +8226,7 @@ function openTradeInbox(){
   renderTradeInbox();
   openModal('tradeInboxModal');
 }
+window.openTradeInbox = openTradeInbox;
 
 // ---- accept / decline / cancel ----
 function tradeAccept(id){
