@@ -1410,64 +1410,14 @@ if(window.startDraftListeners){console.log('[module] calling startDraftListeners
   </div>
 </div>
 
-<!-- QUERY EDITOR MODAL -->
-<div class="qe-overlay" id="qeOverlay">
-  <div class="qe-box">
-    <h2 id="qeTitle">Edit Query</h2>
-    <p id="qeDesc"></p>
-    <textarea class="qe-textarea" id="qeText" placeholder="Paste updated query or URL here&hellip;"></textarea>
-    <div class="qe-actions">
-      <button class="qe-save" onclick="saveQuery()">Save Query</button>
-      <button class="qe-cancel" onclick="closeQueryEditor()">Cancel</button>
-    </div>
-  </div>
-</div>
-
-<!-- ADD PLAYER MODAL -->
-<div class="ap-overlay" id="apOverlay">
-  <div class="ap-box">
-    <h2>Add Player</h2>
-    <p>Manually add a player to a team roster. ARB players get $8.99M flat.</p>
-    <div class="ap-field">
-      <label class="ap-label">Player Name</label>
-      <input type="text" class="ap-input" id="apName" placeholder="Full name">
-    </div>
-    <div class="ap-field">
-      <label class="ap-label">Slot</label>
-      <select class="ap-select" id="apSlot">
-        <option>C</option><option>1B</option><option>2B</option><option>3B</option>
-        <option>SS</option><option>OF</option><option>UTIL</option>
-        <option>SP</option><option>RP</option><option>Bench</option><option>IL</option>
-      </select>
-    </div>
-    <div class="ap-field">
-      <label class="ap-label">AAV ($M) — leave blank for ARB</label>
-      <input type="text" class="ap-input" id="apAav" placeholder="e.g. 12.5 or ARB">
-    </div>
-    <div class="ap-field">
-      <label class="ap-label">FA After Year</label>
-      <input type="text" class="ap-input" id="apFa" placeholder="e.g. 2029">
-    </div>
-    <div class="ap-actions">
-      <button class="ap-add" onclick="confirmAddPlayer()">Add to Roster</button>
-      <button class="ap-cancel" onclick="closeAddPlayer()">Cancel</button>
-    </div>
-  </div>
-</div>
-
-<!-- EXPORT MODAL -->
-<div class="exp-overlay" id="expOverlay">
-  <div class="exp-box">
-    <h2 id="expTitle">Export</h2>
-    <p>Copy and paste into iMessage or email to send to your commissioner.</p>
-    <textarea class="exp-textarea" id="expText" readonly></textarea>
-    <div class="exp-actions">
-      <button class="exp-copy" onclick="copyExport()">Copy All</button>
-      <button class="exp-close" onclick="closeExport()">Close</button>
-    </div>
-    <div class="exp-copied" id="expCopied"></div>
-  </div>
-</div>
+<!-- The old .qe-overlay / .ap-overlay / .exp-overlay modals that used to live here
+     were superseded by the .modal-overlay versions further down (#queryModal,
+     #addPlayerModal, #exportModal). They were never shown again -- nothing adds
+     .open to them -- but they still duplicated the ids apName/apSlot/apAav/apFa
+     and expText/expCopied/expTitle. Because they sat earlier in the document,
+     getElementById() returned THEM, so confirmAddPlayer() read empty hidden
+     inputs (Add Player silently added nothing) and copyExport() copied "".
+     Removed; the live modals below own those ids now. -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" crossorigin="anonymous"></script>
 <script>
@@ -7586,7 +7536,7 @@ window.toggleDebugOverlay = function(){
       <div id="lr-arb" class="lr-pane" style="display:none">
         <h3 class="lr-h">8. Arbitration (ARB) players</h3>
         <ol class="lr-list">
-          <li>Pre-arb and arb-eligible MLB players cost a <b>flat $<span id="lr-arb"></span>M</b> regardless of their actual MLB pay.</li>
+          <li>Pre-arb and arb-eligible MLB players cost a <b>flat $<span></span>M</b> regardless of their actual MLB pay.</li>
           <li>A player is automatically treated as ARB if either:
             <ul>
               <li>8a. They are on a <b>1-year MLB contract for under $2.0M</b> (typical arb deal), OR</li>
